@@ -3,35 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1B365D" />
-  <title>Admissions Open | Competitive Exam Classroom Coaching &amp; Test Series</title>
+  <meta name="theme-color" content="#121826" />
+  <title>Sankalp Institute of Competitions — Offline SSC, Banking &amp; State Exam Coaching in Delhi</title>
 
-  <!-- Google Fonts: Merriweather & DM Sans -->
+  <!-- Google Fonts: Fraunces (Editorial Headlines) & Plus Jakarta Sans (Body & UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-white: #FFFFFF;
-      --bg-paper: #F6F7F9;
-      --ink: #1A1D20;
-      --ink-muted: #525860;
-      --navy: #1B365D;
-      --navy-dark: #132744;
-      --terracotta: #C84B31;
-      --terracotta-hover: #A63B24;
-      --border: #DCE1E8;
-      --border-strong: #C6CED8;
-      --green-bg: #EAF5EE;
-      --green-text: #1B6B3A;
-      --amber-bg: #FDF2E4;
-      --amber-text: #9C4215;
-      --radius: 8px;
-      --shadow-sm: 0 2px 8px rgba(26, 29, 32, 0.05);
-      --shadow-md: 0 10px 28px rgba(27, 54, 93, 0.08);
-      --font-heading: "Merriweather", Georgia, serif;
-      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --cream: #FAF9F6;
+      --paper: #F2EFE9;
+      --white: #FFFFFF;
+      --ink: #121826;
+      --ink-mid: #3A4252;
+      --ink-muted: #5E6675;
+      --accent: #C2410C;
+      --accent-hover: #9A3412;
+      --forest: #14532D;
+      --forest-bg: #ECFDF5;
+      --warn-bg: #FFF7ED;
+      --warn-text: #9A3412;
+      --rule: #E2DDD3;
+      --rule-strong: #CCC5B7;
+      --font-serif: "Fraunces", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     *, *::before, *::after {
@@ -45,12 +42,17 @@
     }
 
     body {
-      background-color: var(--bg-white);
+      background-color: var(--cream);
       color: var(--ink);
-      font-family: var(--font-body);
+      font-family: var(--font-sans);
       font-size: 16px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
     }
 
     a {
@@ -64,558 +66,619 @@
 
     .container {
       width: 100%;
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* 1. Top Admission Notice Strip & Clean Header */
-    .notice-bar {
-      background-color: var(--navy);
-      color: #F4F6F9;
-      font-size: 0.8rem;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .notice-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 18px;
-    }
-
-    .notice-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 18px;
-    }
-
-    .notice-pill {
-      display: inline-block;
-      background-color: var(--terracotta);
-      color: #FFFFFF;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 4px;
-      letter-spacing: 0.02em;
-    }
-
+    /* =========================================================
+       1. COMPACT SINGLE-ROW STICKY HEADER (MAX 64PX)
+       ========================================================= */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background-color: var(--bg-white);
-      border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      z-index: 50;
+      height: 64px;
+      background-color: var(--cream);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .header-inner {
+    .site-header.scrolled {
+      background-color: rgba(250, 249, 246, 0.96);
+      border-bottom-color: var(--rule);
+    }
+
+    .nav-bar {
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 70px;
-      gap: 16px;
+      gap: 20px;
     }
 
-    .brand {
+    .wordmark {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
     }
 
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 6px;
-      background-color: var(--navy);
-      color: #FFFFFF;
-      font-family: var(--font-heading);
+    .wordmark-main {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
       font-weight: 700;
-      font-size: 1rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      border: 2px solid #D3DCE8;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
 
-    .brand-meta {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .brand-name {
-      font-family: var(--font-heading);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.25;
-    }
-
-    .brand-sub {
-      font-size: 0.74rem;
+    .wordmark-loc {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--ink-muted);
+      display: none;
     }
 
-    .main-nav {
+    @media (min-width: 520px) {
+      .wordmark-loc {
+        display: inline;
+      }
+    }
+
+    .nav-links {
       display: none;
       align-items: center;
-      gap: 24px;
+      gap: 32px;
     }
 
-    .main-nav a {
-      font-size: 0.88rem;
+    .nav-links a {
+      font-size: 0.9rem;
       font-weight: 500;
-      color: var(--ink);
+      color: var(--ink-mid);
+      white-space: nowrap;
       transition: color 0.15s ease;
     }
 
-    .main-nav a:hover {
-      color: var(--terracotta);
+    .nav-links a:hover {
+      color: var(--accent);
     }
 
-    .header-cta-wrap {
+    .nav-cta-group {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-shrink: 0;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       padding: 10px 18px;
       border-radius: 6px;
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-      text-align: center;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .btn-primary {
-      background-color: var(--terracotta);
-      color: #FFFFFF;
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--white);
     }
 
-    .btn-primary:hover {
-      background-color: var(--terracotta-hover);
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
     }
 
-    .btn-navy {
-      background-color: var(--navy);
-      color: #FFFFFF;
+    .btn-dark {
+      background-color: var(--ink);
+      color: var(--white);
     }
 
-    .btn-navy:hover {
-      background-color: var(--navy-dark);
+    .btn-dark:hover {
+      background-color: #242D42;
     }
 
-    .btn-outline-navy {
-      background-color: var(--bg-white);
-      color: var(--navy);
-      border-color: var(--navy);
+    .btn-outline {
+      background-color: var(--white);
+      color: var(--ink);
+      border-color: var(--rule-strong);
     }
 
-    .btn-outline-navy:hover {
-      background-color: #EDF1F7;
+    .btn-outline:hover {
+      border-color: var(--ink);
     }
 
-    .btn-nav-demo {
-      display: none;
+    .nav-book-btn {
+      padding: 8px 16px;
+      font-size: 0.84rem;
     }
 
-    .menu-btn {
+    .menu-toggle {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 40px;
-      border: 1px solid var(--border-strong);
-      background-color: var(--bg-paper);
-      color: var(--navy);
+      width: 38px;
+      height: 38px;
       border-radius: 6px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--white);
+      color: var(--ink);
       cursor: pointer;
     }
 
-    .mobile-nav {
+    .mobile-menu {
       display: none;
       flex-direction: column;
+      background-color: var(--cream);
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 12px 20px 20px;
       gap: 10px;
-      padding: 14px 20px 20px;
-      border-top: 1px solid var(--border);
-      background-color: var(--bg-white);
     }
 
-    .mobile-nav.open {
+    .mobile-menu.open {
       display: flex;
     }
 
-    .mobile-nav a.nav-item {
-      padding: 7px 0;
-      font-size: 0.94rem;
+    .mobile-menu a.m-link {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.95rem;
       font-weight: 500;
-      border-bottom: 1px solid var(--border);
     }
 
-    @media (min-width: 920px) {
-      .main-nav {
+    @media (min-width: 880px) {
+      .nav-links {
         display: flex;
       }
-      .btn-nav-demo {
-        display: inline-flex;
-      }
-      .menu-btn, .mobile-nav {
+      .menu-toggle, .mobile-menu {
         display: none !important;
       }
     }
 
-    /* 2. Natural Editorial Hero Section */
-    .hero-section {
-      background-color: var(--bg-paper);
-      border-bottom: 1px solid var(--border);
-      padding: 44px 0 56px;
+    /* =========================================================
+       2. ASYMMETRIC SPLIT HERO SECTION
+       ========================================================= */
+    .hero {
+      padding: 36px 0 56px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding: 48px 0 68px;
+      }
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: start;
+      gap: 36px;
+      align-items: center;
     }
 
-    @media (min-width: 940px) {
-      .hero-section {
-        padding: 58px 0 68px;
-      }
+    @media (min-width: 960px) {
       .hero-grid {
-        grid-template-columns: 1.18fr 0.82fr;
-        gap: 44px;
-        align-items: center;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 48px;
       }
     }
 
-    .hero-kicker {
+    .local-tag {
       display: inline-block;
       font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--navy);
-      background-color: #E7EEF8;
-      border-left: 3px solid var(--navy);
-      padding: 5px 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--forest);
+      margin-bottom: 14px;
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--ink);
       margin-bottom: 16px;
     }
 
-    .hero-title {
-      font-family: var(--font-heading);
-      font-size: clamp(1.75rem, 3.3vw, 2.55rem);
-      font-weight: 700;
-      line-height: 1.28;
-      color: var(--navy);
-      margin-bottom: 16px;
-    }
-
-    .hero-desc {
+    .hero-copy {
       font-size: 1rem;
-      color: var(--ink-muted);
-      max-width: 590px;
+      color: var(--ink-mid);
+      max-width: 540px;
       margin-bottom: 24px;
     }
 
-    .hero-bullets {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr;
+    /* Integrated Demo Form Card inside Hero */
+    .hero-form-card {
+      background-color: var(--white);
+      border: 1px solid var(--rule-strong);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(18, 24, 38, 0.06);
+    }
+
+    .hero-form-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
       gap: 8px;
-      margin-bottom: 26px;
-      font-size: 0.92rem;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-form-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
       color: var(--ink);
     }
 
+    .hero-form-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .form-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
     @media (min-width: 560px) {
-      .hero-bullets {
+      .form-fields-grid {
         grid-template-columns: 1fr 1fr;
       }
     }
 
-    .hero-bullets li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .bullet-tick {
-      color: var(--terracotta);
-      font-weight: 700;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* Demo Registration Card */
-    .demo-card {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-strong);
-      border-top: 4px solid var(--navy);
-      border-radius: var(--radius);
-      padding: 26px 24px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .demo-card-title {
-      font-family: var(--font-heading);
-      font-size: 1.28rem;
-      color: var(--navy);
+    .input-wrap label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-mid);
       margin-bottom: 4px;
     }
 
-    .demo-card-sub {
-      font-size: 0.84rem;
-      color: var(--ink-muted);
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .field {
-      margin-bottom: 13px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 5px;
-    }
-
-    .field input, .field select {
+    .input-wrap input,
+    .input-wrap select {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border-strong);
+      padding: 9px 11px;
+      border: 1px solid var(--rule-strong);
       border-radius: 6px;
-      background-color: var(--bg-white);
+      background-color: var(--cream);
       color: var(--ink);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
 
-    .field input:focus, .field select:focus {
-      outline: 2px solid rgba(27, 54, 93, 0.2);
-      border-color: var(--navy);
+    .input-wrap input:focus,
+    .input-wrap select:focus {
+      outline: none;
+      border-color: var(--ink);
+      background-color: var(--white);
     }
 
-    .demo-submit-btn {
-      width: 100%;
-      padding: 12px 18px;
-      font-size: 0.94rem;
-      margin-top: 4px;
+    .form-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
 
-    .demo-note {
-      font-size: 0.75rem;
-      color: var(--ink-muted);
-      text-align: center;
-      margin-top: 9px;
+    .form-action-row .btn-accent {
+      flex: 1;
+      min-width: 190px;
+      padding: 11px 18px;
     }
 
-    /* 3. Institute Highlights (4-Column Row) */
-    .highlights-section {
-      padding: 36px 0;
-      background-color: var(--bg-white);
-      border-bottom: 1px solid var(--border);
+    /* Right Hero Classroom Photo + Floating Batch Badge */
+    .hero-media {
+      position: relative;
     }
 
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 580px) {
-      .highlights-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .hero-photo-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 5 / 4;
+      background-color: var(--paper);
+      border: 1px solid var(--rule-strong);
     }
 
     @media (min-width: 960px) {
-      .highlights-grid {
-        grid-template-columns: repeat(4, 1fr);
+      .hero-photo-frame {
+        aspect-ratio: 4 / 4.4;
       }
     }
 
-    .stat-box {
-      background-color: var(--bg-paper);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 18px;
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
     }
 
-    .stat-num {
-      font-family: var(--font-heading);
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 4px;
+    .batch-float-badge {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      background-color: rgba(18, 24, 38, 0.94);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .stat-title {
-      font-size: 0.92rem;
+    .batch-badge-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
       font-weight: 600;
+    }
+
+    .live-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #22C55E;
+      flex-shrink: 0;
+    }
+
+    .batch-badge-right {
+      font-size: 0.74rem;
+      color: #CBD5E1;
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       3. 3-PHOTO CAMPUS & ENVIRONMENT STRIP
+       ========================================================= */
+    .campus-strip {
+      padding: 48px 0;
+      background-color: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .strip-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .strip-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
       color: var(--ink);
     }
 
-    .stat-desc {
-      font-size: 0.8rem;
+    .strip-head p {
+      font-size: 0.88rem;
       color: var(--ink-muted);
-      margin-top: 3px;
     }
 
-    /* Shared Section Wrapper */
-    .section {
-      padding: 56px 0;
+    .photo-strip-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
     }
 
-    .section-paper {
-      background-color: var(--bg-paper);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    @media (min-width: 720px) {
+      .photo-strip-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
     }
 
-    .section-head {
-      margin-bottom: 32px;
-      max-width: 680px;
+    .campus-figure {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .section-eyebrow {
-      font-size: 0.76rem;
+    .campus-img-box {
+      aspect-ratio: 16 / 10;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--rule-strong);
+      background-color: #E5E0D5;
+    }
+
+    .campus-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .campus-cap-title {
       font-weight: 700;
-      text-transform: uppercase;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    .campus-cap-desc {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* =========================================================
+       4. EDITORIAL SECTION HEADER & COURSES LEDGER
+       ========================================================= */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-border {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 820px) {
+      .section-header-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
-      color: var(--terracotta);
+      text-transform: uppercase;
+      color: var(--accent);
       margin-bottom: 6px;
     }
 
     .section-title {
-      font-family: var(--font-heading);
-      font-size: clamp(1.5rem, 2.6vw, 2rem);
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.3;
-      margin-bottom: 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.2;
     }
 
-    .section-lead {
-      font-size: 0.95rem;
+    .section-sub {
+      font-size: 0.94rem;
       color: var(--ink-muted);
+      max-width: 520px;
+      margin-top: 6px;
     }
 
-    /* 4. Courses & Batch Timetable */
-    .courses-grid {
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--white);
+      color: var(--ink-mid);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
+    }
+
+    /* Editorial Course List (No generic SaaS bullet cards) */
+    .course-ledger {
+      border-top: 2px solid var(--ink);
+      background-color: var(--white);
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+    }
+
+    .course-row {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
-      margin-bottom: 44px;
+      gap: 16px;
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--rule);
+      align-items: center;
     }
 
-    @media (min-width: 720px) {
-      .courses-grid {
-        grid-template-columns: repeat(2, 1fr);
+    @media (min-width: 860px) {
+      .course-row {
+        grid-template-columns: 1.55fr 1fr auto;
+        gap: 28px;
+        padding: 24px 28px;
       }
     }
 
-    .course-card {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .course-top-row {
+    .course-cat-line {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .course-type {
-      font-size: 0.74rem;
-      font-weight: 700;
+      gap: 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--forest);
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--navy);
-      background-color: #E7EEF8;
-      padding: 3px 10px;
-      border-radius: 4px;
+      margin-bottom: 6px;
     }
 
-    .course-meta {
-      font-size: 0.8rem;
+    .course-title {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
       font-weight: 600;
-      color: var(--ink-muted);
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 6px;
     }
 
-    .course-name {
-      font-family: var(--font-heading);
-      font-size: 1.2rem;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .course-summary {
+    .course-prose {
       font-size: 0.88rem;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
+      color: var(--ink-mid);
+      max-width: 560px;
     }
 
-    .course-list {
-      list-style: none;
+    .course-logistics {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 0.86rem;
-      color: var(--ink);
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      gap: 4px;
+      font-size: 0.84rem;
+      color: var(--ink-mid);
     }
 
-    .course-list li {
+    .course-logistics strong {
+      color: var(--ink);
+    }
+
+    .course-cta-col {
       display: flex;
-      align-items: flex-start;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
-    .timetable-box {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
+    /* Batch Timetable */
+    .timetable-wrap {
+      margin-top: 40px;
+      background-color: var(--white);
+      border: 1px solid var(--rule-strong);
+      border-radius: 8px;
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
     }
 
-    .timetable-head-bar {
+    .timetable-top {
       padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
+      background-color: var(--paper);
+      border-bottom: 1px solid var(--rule);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -623,186 +686,83 @@
       gap: 8px;
     }
 
-    .timetable-head-bar h3 {
-      font-family: var(--font-heading);
+    .timetable-top h3 {
+      font-family: var(--font-serif);
       font-size: 1.12rem;
-      color: var(--navy);
+      font-weight: 600;
+      color: var(--ink);
     }
 
-    .timetable-note {
+    .timetable-top span {
       font-size: 0.8rem;
       color: var(--ink-muted);
     }
 
     .table-scroll {
-      width: 100%;
       overflow-x: auto;
+      width: 100%;
     }
 
-    table.batch-table {
+    table.schedule-table {
       width: 100%;
-      min-width: 640px;
+      min-width: 650px;
       border-collapse: collapse;
       font-size: 0.88rem;
       text-align: left;
     }
 
-    table.batch-table thead th {
-      background-color: var(--navy);
-      color: #FFFFFF;
+    table.schedule-table th {
+      background-color: var(--ink);
+      color: var(--white);
       font-weight: 600;
-      padding: 12px 16px;
-      font-size: 0.82rem;
-      letter-spacing: 0.02em;
+      font-size: 0.8rem;
+      padding: 12px 18px;
     }
 
-    table.batch-table tbody td {
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--border);
-      color: var(--ink);
+    table.schedule-table td {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-mid);
     }
 
-    table.batch-table tbody tr:last-child td {
+    table.schedule-table tr:last-child td {
       border-bottom: none;
     }
 
-    table.batch-table tbody tr:nth-child(even) {
-      background-color: #FAFBFD;
-    }
-
-    .status-tag {
+    .seat-pill {
       display: inline-block;
       padding: 3px 10px;
-      border-radius: 999px;
+      border-radius: 4px;
       font-size: 0.74rem;
       font-weight: 700;
-      white-space: nowrap;
     }
 
-    .status-open {
-      background-color: var(--green-bg);
-      color: var(--green-text);
+    .seat-open {
+      background-color: var(--forest-bg);
+      color: var(--forest);
     }
 
-    .status-fast {
-      background-color: var(--amber-bg);
-      color: var(--amber-text);
+    .seat-fast {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
     }
 
-    /* 5. Director's Message & Study Methodology */
-    .director-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: start;
+    /* =========================================================
+       5. STUDENT RESULTS (REAL INDIAN EXAM RESULT SLIPS)
+       ========================================================= */
+    .results-section {
+      padding: 64px 0;
+      background-color: var(--paper);
+      border-bottom: 1px solid var(--rule);
     }
 
-    @media (min-width: 900px) {
-      .director-grid {
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 36px;
-      }
-    }
-
-    .director-card {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--terracotta);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .director-profile {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    .director-avatar {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background-color: var(--navy);
-      color: #FFFFFF;
-      font-family: var(--font-heading);
-      font-size: 1.15rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .director-name {
-      font-family: var(--font-heading);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .director-role {
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-    }
-
-    .director-quote {
-      font-size: 0.95rem;
-      color: var(--ink);
-      margin-bottom: 14px;
-    }
-
-    .methodology-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .method-step {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-
-    .method-num {
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      background-color: #E7EEF8;
-      color: var(--navy);
-      font-weight: 700;
-      font-size: 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .method-step h4 {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-
-    .method-step p {
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-    }
-
-    /* 6. Recent Selections & Reviews */
     .results-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
+      gap: 16px;
     }
 
-    @media (min-width: 720px) {
+    @media (min-width: 680px) {
       .results-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -814,59 +774,201 @@
       }
     }
 
-    .result-card {
-      background-color: var(--bg-paper);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
+    .result-slip {
+      background-color: var(--white);
+      border: 1px solid var(--rule-strong);
+      border-radius: 8px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
+      gap: 14px;
+    }
+
+    .slip-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.75rem;
+    }
+
+    .slip-exam {
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .slip-roll {
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slip-student-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slip-photo {
+      width: 54px;
+      height: 54px;
+      border-radius: 6px;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--rule-strong);
+      flex-shrink: 0;
+    }
+
+    .slip-name {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .slip-post {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin-top: 2px;
+    }
+
+    .slip-quote {
+      font-size: 0.85rem;
+      color: var(--ink-mid);
+      line-height: 1.5;
+    }
+
+    /* =========================================================
+       6. DIRECTOR'S DESK & FACULTY (4:5 PORTRAIT + SIGNATURE)
+       ========================================================= */
+    .director-section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .director-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 880px) {
+      .director-layout {
+        grid-template-columns: 0.78fr 1.22fr;
+        gap: 52px;
+      }
+    }
+
+    .director-portrait-frame {
+      aspect-ratio: 4 / 5;
+      max-width: 380px;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--paper);
+    }
+
+    .director-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .director-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .director-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 2.7vw, 2.15rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 16px;
+      line-height: 1.22;
+    }
+
+    .director-body {
+      font-size: 0.96rem;
+      color: var(--ink-mid);
+      margin-bottom: 14px;
+    }
+
+    .signature-block {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
 
-    .result-exam-badge {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #FFFFFF;
-      background-color: var(--navy);
-      padding: 3px 10px;
-      border-radius: 4px;
-      margin-bottom: 10px;
-    }
-
-    .result-quote {
-      font-size: 0.9rem;
+    .sig-name {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
       color: var(--ink);
     }
 
-    .result-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .result-student {
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--navy);
-    }
-
-    .result-roll {
-      font-size: 0.76rem;
+    .sig-role {
+      font-size: 0.8rem;
       color: var(--ink-muted);
     }
 
-    /* 7. Campus Location & Footer */
+    .faculty-strip {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 580px) {
+      .faculty-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .faculty-item {
+      background-color: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .faculty-item strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .faculty-item span {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================
+       7. CAMPUS LOCATION & PRACTICAL FOOTER
+       ========================================================= */
     .site-footer {
-      background-color: var(--navy);
-      color: #E6ECF4;
-      padding: 52px 0 28px;
-      border-top: 4px solid var(--terracotta);
+      background-color: var(--ink);
+      color: #E2E8F0;
+      padding: 56px 0 28px;
     }
 
     .footer-grid {
@@ -874,7 +976,7 @@
       grid-template-columns: 1fr;
       gap: 32px;
       padding-bottom: 36px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     @media (min-width: 840px) {
@@ -884,9 +986,10 @@
     }
 
     .footer-title {
-      font-family: var(--font-heading);
+      font-family: var(--font-serif);
       font-size: 1.15rem;
-      color: #FFFFFF;
+      font-weight: 600;
+      color: var(--white);
       margin-bottom: 12px;
     }
 
@@ -896,24 +999,24 @@
       margin-bottom: 8px;
     }
 
-    .footer-actions {
+    .footer-btns {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 14px;
     }
 
-    .btn-footer-outline {
+    .btn-footer-ghost {
       background-color: transparent;
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
     }
 
-    .btn-footer-outline:hover {
-      background-color: rgba(255, 255, 255, 0.1);
+    .btn-footer-ghost:hover {
+      background-color: rgba(255, 255, 255, 0.08);
     }
 
-    .footer-list {
+    .footer-links {
       list-style: none;
       display: flex;
       flex-direction: column;
@@ -922,8 +1025,8 @@
       color: #CBD5E1;
     }
 
-    .footer-list a:hover {
-      color: #FFFFFF;
+    .footer-links a:hover {
+      color: var(--white);
       text-decoration: underline;
     }
 
@@ -934,8 +1037,8 @@
       gap: 8px;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.8rem;
-      color: #9FB0C7;
+      font-size: 0.78rem;
+      color: #94A3B8;
       text-align: center;
     }
 
@@ -946,7 +1049,7 @@
       }
     }
 
-    /* Clean Bottom-Right WhatsApp Button */
+    /* Clean Floating WhatsApp Button */
     .wa-float {
       position: fixed;
       right: 18px;
@@ -955,26 +1058,26 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 16px;
+      padding: 11px 16px;
       border-radius: 999px;
-      background-color: #16794B;
-      color: #FFFFFF;
+      background-color: var(--forest);
+      color: var(--white);
       font-size: 0.84rem;
       font-weight: 600;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 20px rgba(18, 24, 38, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .wa-float:hover {
-      background-color: #12623D;
+      background-color: #0F4022;
     }
 
-    .wa-float-text {
+    .wa-label {
       display: none;
     }
 
     @media (min-width: 600px) {
-      .wa-float-text {
+      .wa-label {
         display: inline;
       }
     }
@@ -982,40 +1085,27 @@
 </head>
 <body>
 
-  <!-- 1. Top Admission Notice Strip & Clean Header -->
-  <div class="notice-bar">
-    <div class="container notice-inner">
-      <div class="notice-left">
-        <span class="notice-pill">ADMISSIONS OPEN</span>
-        <span id="noticePhoneText">Helpline: +91 98765 43210</span>
-        <span>&bull; Mon–Sat: 8:00 AM – 8:00 PM</span>
-      </div>
-      <div>New Offline &amp; Online Batches Starting Monday</div>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark" id="navMonogram">VM</span>
-        <span class="brand-meta">
-          <span class="brand-name" id="navInstituteName">[Insert Coaching Name, e.g., Vidya Marg Academy]</span>
-          <span class="brand-sub" id="navSubline">Classroom Coaching &amp; Test Series</span>
-        </span>
+  <!-- =========================================================
+       SINGLE-ROW COMPACT STICKY HEADER (MAX 64PX)
+       ========================================================= -->
+  <header id="siteHeader" class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="wordmark">
+        <span class="wordmark-main" id="navWordmark">Sankalp Institute</span>
+        <span class="wordmark-loc" id="navLocTag">Mukherjee Nagar · Delhi</span>
       </a>
 
-      <nav class="main-nav" aria-label="Main Navigation">
-        <a href="#about">About &amp; Faculty</a>
-        <a href="#courses">Courses &amp; Fees</a>
-        <a href="#schedule">Batch Schedule</a>
-        <a href="#selections">Selections</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#courses">Courses</a>
+        <a href="#results">Results</a>
+        <a href="#faculty">Faculty</a>
         <a href="#contact">Contact</a>
       </nav>
 
-      <div class="header-cta-wrap">
-        <a href="#demo-box" class="btn btn-primary btn-nav-demo">Book Free Demo</a>
-        <button id="menuBtn" class="menu-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <div class="nav-cta-group">
+        <a href="#demo-form-section" class="btn btn-accent nav-book-btn">Book Free Demo</a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -1024,242 +1114,308 @@
       </div>
     </div>
 
-    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile Navigation">
-      <a href="#about" class="nav-item">About &amp; Faculty</a>
-      <a href="#courses" class="nav-item">Courses &amp; Fees</a>
-      <a href="#schedule" class="nav-item">Batch Schedule</a>
-      <a href="#selections" class="nav-item">Selections</a>
-      <a href="#contact" class="nav-item">Contact</a>
-      <a href="#demo-box" class="btn btn-primary" style="margin-top: 6px;">Book Free Demo</a>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation">
+      <a href="#courses" class="m-link">Courses &amp; Batches</a>
+      <a href="#results" class="m-link">Student Results</a>
+      <a href="#faculty" class="m-link">Director &amp; Faculty</a>
+      <a href="#contact" class="m-link">Centre Address</a>
+      <a id="mobileCallBtn" href="#" class="btn btn-dark" style="margin-top: 6px;">Call Admission Desk</a>
     </nav>
   </header>
 
   <main id="top">
-    <!-- 2. Natural Editorial Hero Section -->
-    <section class="hero-section">
+    <!-- =========================================================
+         ASYMMETRIC SPLIT HERO + CLASSROOM PHOTO + INTEGRATED DEMO CARD
+         ========================================================= -->
+    <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="hero-kicker">Offline Classroom &amp; Guided Test Series</span>
-          <h1 class="hero-title">
-            Focused Classroom Coaching &amp; Test Series for <span id="heroExamFocus">[Insert Exams, e.g., SSC CGL, CHSL, Banking &amp; State Police]</span>
+          <span class="local-tag" id="heroLocalTag">Mukherjee Nagar &amp; GTB Nagar, New Delhi &bull; Since 2013</span>
+          <h1 class="hero-headline">
+            Serious Offline Coaching for SSC, Banking &amp; State Exams in Delhi
           </h1>
-          <p class="hero-desc">
-            Structured concept building from NCERT and foundational basics with strict batch sizes (maximum 45 students per classroom), daily practice sheets, and dedicated one-on-one doubt counters.
+          <p class="hero-copy">
+            Focused 45-seat classrooms led by <strong id="heroDirectorInline">Rajesh Verma Sir</strong>—featuring basic NCERT foundations, daily printed practice sheets, and full-day doubt counters two minutes from GTB Nagar Metro.
           </p>
 
-          <ul class="hero-bullets">
-            <li><span class="bullet-tick">&#10003;</span> Max 45 Students Per Batch</li>
-            <li><span class="bullet-tick">&#10003;</span> Dedicated Daily Doubt Counters</li>
-            <li><span class="bullet-tick">&#10003;</span> Hindi &amp; English Printed Notes</li>
-            <li><span class="bullet-tick">&#10003;</span> Weekly OMR &amp; CBT Mock Tests</li>
-          </ul>
+          <!-- Integrated High-Contrast 2-Day Free Demo Form -->
+          <div id="demo-form-section" class="hero-form-card">
+            <div class="hero-form-head">
+              <h2 class="hero-form-title">Book 2-Day Free Classroom Demo</h2>
+              <span class="hero-form-sub">No fee &bull; Meet faculty before admission</span>
+            </div>
 
-          <div class="hero-actions">
-            <a id="heroCallBtn" href="#" class="btn btn-navy">Call Admission Desk</a>
-            <a id="heroWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline-navy">WhatsApp Enquiry</a>
+            <form id="demoBookingForm">
+              <div class="form-fields-grid">
+                <div class="input-wrap">
+                  <label for="stuName">Student Name</label>
+                  <input id="stuName" type="text" placeholder="e.g., Aman Chauhan" required />
+                </div>
+                <div class="input-wrap">
+                  <label for="stuPhone">Mobile Number</label>
+                  <input id="stuPhone" type="tel" pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number" required />
+                </div>
+                <div class="input-wrap">
+                  <label for="stuExam">Target Exam</label>
+                  <select id="stuExam" required></select>
+                </div>
+                <div class="input-wrap">
+                  <label for="stuShift">Preferred Batch Shift</label>
+                  <select id="stuShift" required></select>
+                </div>
+              </div>
+
+              <div class="form-action-row">
+                <button type="submit" class="btn btn-accent">Book Free Demo on WhatsApp</button>
+                <a id="heroCallLink" href="#" class="btn btn-outline">Call Now</a>
+              </div>
+            </form>
           </div>
         </div>
 
-        <!-- Right Side: 2-Day Free Demo Registration Card -->
-        <aside id="demo-box" class="demo-card">
-          <h2 class="demo-card-title">2-Day Free Demo Registration</h2>
-          <p class="demo-card-sub">Attend two live classroom sessions and meet the faculty before taking admission.</p>
-
-          <form id="demoForm">
-            <div class="field">
-              <label for="stuName">Student Name</label>
-              <input id="stuName" type="text" placeholder="Enter your full name" required />
+        <!-- Right: Real Classroom / Mentor at Board Photo -->
+        <div class="hero-media">
+          <div class="hero-photo-frame">
+            <img
+              src="https://images.unsplash.com/photo-1675259425089-fd2f62164875?auto=format&fit=crop&w=1200&q=80"
+              alt="Instructor teaching classroom batch in front of whiteboard at Sankalp Institute Delhi"
+            />
+            <div class="batch-float-badge">
+              <div class="batch-badge-left">
+                <span class="live-indicator"></span>
+                <span>Next Batch Starts Monday &bull; 4 Seats Left</span>
+              </div>
+              <span class="batch-badge-right">Max 45 / Class</span>
             </div>
-
-            <div class="field">
-              <label for="stuMobile">Mobile Number</label>
-              <input id="stuMobile" type="tel" pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number" required />
-            </div>
-
-            <div class="field">
-              <label for="stuExam">Target Exam</label>
-              <select id="stuExam" required></select>
-            </div>
-
-            <div class="field">
-              <label for="stuShift">Preferred Shift</label>
-              <select id="stuShift" required></select>
-            </div>
-
-            <button type="submit" class="btn btn-primary demo-submit-btn">
-              Register for 2-Day Free Demo
-            </button>
-            <p class="demo-note">Opens WhatsApp directly with our Admission Desk.</p>
-          </form>
-        </aside>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 3. Institute Highlights (4-Column Row) -->
-    <section class="highlights-section" aria-label="Institute Highlights">
+    <!-- =========================================================
+         3-PHOTO CAMPUS & ENVIRONMENT STRIP
+         ========================================================= -->
+    <section class="campus-strip" aria-label="Classroom and Study Environment">
       <div class="container">
-        <div id="highlightsGrid" class="highlights-grid"></div>
-      </div>
-    </section>
-
-    <!-- 4. Courses & Live Batch Timetable -->
-    <section id="courses" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-eyebrow">Academic Programmes</div>
-          <h2 class="section-title">Courses &amp; Fee Enquiry</h2>
-          <p class="section-lead">
-            Practical, exam-focused batches structured for fresh graduates, repeaters, and working aspirants.
-          </p>
+        <div class="strip-head">
+          <h2>Inside Our Mukherjee Nagar Centre</h2>
+          <p>Mon–Sat, 7:30 AM – 8:00 PM &bull; 2 mins from GTB Nagar Metro Gate 3</p>
         </div>
 
-        <div id="coursesGrid" class="courses-grid"></div>
+        <div class="photo-strip-grid">
+          <figure class="campus-figure">
+            <div class="campus-img-box">
+              <img
+                src="https://images.unsplash.com/photo-1541178735493-479c1a27ed24?auto=format&fit=crop&w=900&q=80"
+                alt="Small 45-seat offline classroom setup"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <div class="campus-cap-title">45-Seat Focused Classrooms</div>
+              <div class="campus-cap-desc">No overcrowded 300-student halls. Every bench stays in direct line of sight with the faculty.</div>
+            </figcaption>
+          </figure>
 
-        <!-- Batch Timing Table -->
-        <div id="schedule" class="timetable-box">
-          <div class="timetable-head-bar">
-            <h3>Live Batch Timetable</h3>
-            <span class="timetable-note">Centre Timings: Mon–Sat, 8:00 AM – 8:00 PM</span>
+          <figure class="campus-figure">
+            <div class="campus-img-box">
+              <img
+                src="https://images.unsplash.com/photo-1776571661811-c311d42634d9?auto=format&fit=crop&w=900&q=80"
+                alt="Students clearing doubts at the dedicated study table"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <div class="campus-cap-title">Dedicated Doubt-Solving Desk</div>
+              <div class="campus-cap-desc">Subject mentors remain stationed from 10 AM to 6 PM for one-on-one Daily Practice Sheet guidance.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="campus-figure">
+            <div class="campus-img-box">
+              <img
+                src="https://images.unsplash.com/photo-1747515203898-2df8f083f417?auto=format&fit=crop&w=900&q=80"
+                alt="Printed study booklets and exam notebooks"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <div class="campus-cap-title">Printed Hindi &amp; English Modules</div>
+              <div class="campus-cap-desc">14 updated subject booklets, PYQ compendiums, and weekly OMR &amp; CBT test sheets included.</div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         COURSES & LIVE BATCH SCHEDULE
+         ========================================================= -->
+    <section id="courses" class="section section-border">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="section-kicker">Classroom Programmes &amp; Test Series</div>
+            <h2 class="section-title">Structured Batches for 2026–27 Exams</h2>
+            <p class="section-sub">
+              Every classroom batch includes printed study material, Daily Practice Papers (DPPs), and weekly offline evaluation.
+            </p>
+          </div>
+
+          <div id="courseFilters" class="filter-row" role="tablist" aria-label="Filter Courses">
+            <button type="button" class="filter-btn active" data-cat="All">All</button>
+            <button type="button" class="filter-btn" data-cat="Foundation">Foundation</button>
+            <button type="button" class="filter-btn" data-cat="Target">Target</button>
+            <button type="button" class="filter-btn" data-cat="Test Series">Test Series</button>
+          </div>
+        </div>
+
+        <div id="courseLedger" class="course-ledger"></div>
+
+        <!-- Live Batch Timetable -->
+        <div class="timetable-wrap">
+          <div class="timetable-top">
+            <h3>Offline Batch Schedule — Mukherjee Nagar</h3>
+            <span>Demo classes available Monday to Saturday</span>
           </div>
           <div class="table-scroll">
-            <table class="batch-table">
+            <table class="schedule-table">
               <thead>
                 <tr>
                   <th>Batch Name</th>
                   <th>Days</th>
                   <th>Morning Shift</th>
                   <th>Evening Shift</th>
-                  <th>Status</th>
+                  <th>Seats Status</th>
                 </tr>
               </thead>
-              <tbody id="batchTableBody"></tbody>
+              <tbody id="timetableBody"></tbody>
             </table>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Director's Message & Study Methodology -->
-    <section id="about" class="section section-paper">
+    <!-- =========================================================
+         RECENT SELECTIONS (AUTHENTIC INDIAN EXAM RESULT SLIPS)
+         ========================================================= -->
+    <section id="results" class="results-section">
       <div class="container">
-        <div class="section-head">
-          <div class="section-eyebrow">Guidance &amp; Teaching Approach</div>
-          <h2 class="section-title">From the Director&rsquo;s Desk</h2>
-        </div>
-
-        <div class="director-grid">
-          <article class="director-card">
-            <div class="director-profile">
-              <div class="director-avatar" id="directorInitials">RS</div>
-              <div>
-                <div class="director-name" id="directorName">[Insert Name, e.g., R.K. Sharma Sir]</div>
-                <div class="director-role" id="directorRole">Director &amp; Lead Mentor</div>
-              </div>
-            </div>
-            <p class="director-quote">
-              &ldquo;Competitive examinations do not demand shortcuts; they reward clarity in fundamentals and daily revision. In our classrooms, every topic begins from the basic NCERT and school foundation level so even a student from a non-maths or rural background builds full confidence.&rdquo;
+        <div class="section-header-row">
+          <div>
+            <div class="section-kicker">Verified Student Outcomes</div>
+            <h2 class="section-title">Recent Selections &amp; Student Notes</h2>
+            <p class="section-sub">
+              Students from our regular classroom and test series batches who cleared final merit lists in 2024–26.
             </p>
-            <p class="director-quote" style="margin-bottom: 0;">
-              &ldquo;After every lecture, students receive structured Daily Practice Sheets (DPPs) and can sit directly with subject mentors at our doubt counter until every single question is solved.&rdquo;
-            </p>
-          </article>
-
-          <div class="methodology-stack">
-            <div class="method-step">
-              <span class="method-num">01</span>
-              <div>
-                <h4>Basic-to-Advance Classroom Teaching</h4>
-                <p>Zero-level concept foundation using NCERT frameworks before moving to Tier-II and Mains difficulty.</p>
-              </div>
-            </div>
-
-            <div class="method-step">
-              <span class="method-num">02</span>
-              <div>
-                <h4>Daily Practice Sheets (DPPs) &amp; Doubt Counter</h4>
-                <p>Printed bilingual practice sets after every class with dedicated faculty present at the doubt desk.</p>
-              </div>
-            </div>
-
-            <div class="method-step">
-              <span class="method-num">03</span>
-              <div>
-                <h4>Weekly OMR &amp; CBT Performance Audit</h4>
-                <p>Full-length weekly mock tests tracking speed, negative marking, and topic-wise improvement.</p>
-              </div>
-            </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Recent Selections & Parent/Student Feedback -->
-    <section id="selections" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-eyebrow">Verified Classroom Outcomes</div>
-          <h2 class="section-title">Recent Selections &amp; Student Feedback</h2>
-          <p class="section-lead">
-            Honest words from students who studied in our regular batches and cleared state and central examinations.
-          </p>
         </div>
 
         <div id="resultsGrid" class="results-grid"></div>
       </div>
     </section>
+
+    <!-- =========================================================
+         DIRECTOR'S DESK & FACULTY (4:5 PORTRAIT + SIGNATURE)
+         ========================================================= -->
+    <section id="faculty" class="director-section">
+      <div class="container">
+        <div class="director-layout">
+          <div class="director-portrait-frame">
+            <img
+              src="https://images.unsplash.com/photo-1758685734503-58a8accc24e8?auto=format&fit=crop&w=900&q=80"
+              alt="Rajesh Verma Sir standing in front of classroom board"
+              loading="lazy"
+            />
+          </div>
+
+          <div>
+            <div class="director-kicker">From the Director&rsquo;s Desk</div>
+            <h2 class="director-heading">
+              &ldquo;Strong basics beat shortcut tricks in every competitive exam.&rdquo;
+            </h2>
+            <p class="director-body">
+              When we started Sankalp Institute in Mukherjee Nagar in 2013, our rule was simple: never pack 300 students into a hall with a projector screen. In our classrooms, every student sits close enough to ask a question the moment a concept feels unclear.
+            </p>
+            <p class="director-body">
+              Whether you come from a Hindi-medium arts background or an engineering stream, we begin every Quantitative, Reasoning, and General Studies module from NCERT fundamentals, followed by Daily Practice Papers (DPPs) checked at our doubt desk the same afternoon.
+            </p>
+
+            <div class="signature-block">
+              <div>
+                <div class="sig-name" id="directorNameText">Rajesh Verma Sir</div>
+                <div class="sig-role" id="directorCredsText">Founder &amp; Senior Maths Mentor &bull; 14 Years Teaching Experience</div>
+              </div>
+              <!-- Natural Pen Signature SVG -->
+              <svg width="165" height="46" viewBox="0 0 180 50" fill="none" aria-label="Rajesh Verma Signature">
+                <path
+                  d="M12 36 C16 14, 24 8, 25 24 C26 36, 18 32, 30 20 C35 15, 36 32, 42 30 C48 28, 52 16, 56 26 C59 33, 66 20, 74 26 C81 31, 88 12, 92 22 C96 32, 102 25, 112 22 C122 19, 128 31, 138 25 C146 21, 156 24, 168 20"
+                  stroke="#121826"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path d="M10 42 Q85 37 166 39" stroke="#C2410C" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div class="faculty-strip" id="facultyStrip"></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- 7. Campus Location & Practical Footer -->
+  <!-- =========================================================
+       CAMPUS ADDRESS & PRACTICAL FOOTER
+       ========================================================= -->
   <footer id="contact" class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h3 class="footer-title" id="footerInstituteName">[Insert Coaching Name, e.g., Vidya Marg Academy]</h3>
-          <p class="footer-text" id="footerAddress">Address: [Insert Full Address, e.g., 2nd Floor, Above SBI Bank, Main Market Road, Delhi]</p>
-          <p class="footer-text" id="footerLandmark">Landmark: Opposite Main Bus Stand / Near Metro Gate No. 2</p>
-          <p class="footer-text">Office Hours: Mon–Sat, 8:00 AM – 8:00 PM</p>
-
-          <div class="footer-actions">
-            <a id="footerMapsLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open in Google Maps</a>
-            <a id="footerWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-footer-outline">WhatsApp Admission Desk</a>
+          <h3 class="footer-title" id="footerTitle">Sankalp Institute of Competitions</h3>
+          <p class="footer-text" id="footerAddress"></p>
+          <p class="footer-text" id="footerHours"></p>
+          <div class="footer-btns">
+            <a id="footerMapsBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent">View on Google Maps</a>
+            <a id="footerWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-footer-ghost">WhatsApp Admission Desk</a>
           </div>
         </div>
 
         <div>
           <h3 class="footer-title">Admission Helpline</h3>
-          <ul class="footer-list">
-            <li>Primary Phone: <a id="footerPhoneLink" href="#">+91 98765 43210</a></li>
-            <li>Demo Classes: Free 2-Day Trial (Mon–Sat)</li>
-            <li>Study Material: Printed Hindi &amp; English Modules</li>
-            <li>Test Centre: OMR Offline &amp; CBT Lab</li>
+          <ul class="footer-links">
+            <li>Phone: <a id="footerPhoneLink" href="#">+91 98114 52390</a></li>
+            <li>Centre Timing: Mon–Sat, 7:30 AM – 8:00 PM</li>
+            <li>Demo Policy: 2-Day Free Classroom Trial</li>
+            <li>Study Material: Printed Bilingual Booklets</li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-title">Quick Links</h3>
-          <ul class="footer-list">
-            <li><a href="#about">Director&rsquo;s Message &amp; Methodology</a></li>
-            <li><a href="#courses">Courses &amp; Fee Enquiry</a></li>
-            <li><a href="#schedule">Live Batch Timetable</a></li>
-            <li><a href="#selections">Recent Selections</a></li>
-            <li><a href="#demo-box">2-Day Free Demo Form</a></li>
+          <h3 class="footer-title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#courses">Courses &amp; Batch Schedule</a></li>
+            <li><a href="#results">Verified Student Selections</a></li>
+            <li><a href="#faculty">Director &amp; Senior Faculty</a></li>
+            <li><a href="#demo-form-section">Book 2-Day Free Demo</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span id="footerCopyright">&copy; 2026 [Insert Coaching Name, e.g., Vidya Marg Academy]. All Rights Reserved.</span>
-        <span>Classroom Coaching &amp; Test Series Centre</span>
+        <span id="footerCopy">&copy; 2026 Sankalp Institute of Competitions, Delhi.</span>
+        <span>Offline Classroom Coaching &amp; Test Centre</span>
       </div>
     </div>
   </footer>
 
-  <!-- Clean Bottom-Right WhatsApp Button -->
-  <a id="floatingWaBtn" class="wa-float" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <!-- Restrained Bottom-Right WhatsApp Action -->
+  <a id="floatingWa" class="wa-float" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.33.02.53-.1.2-.15.33-.29.5-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
     </svg>
-    <span class="wa-float-text">WhatsApp Desk</span>
+    <span class="wa-label">WhatsApp Enquiry</span>
   </a>
 
   <script>
@@ -1267,358 +1423,324 @@
       "use strict";
 
       /* =====================================================================
-         CLIENT CONFIGURATION OBJECT — EDIT ALL DETAILS IN ONE PLACE
+         CENTRE CONFIGURATION OBJECT — EDIT ALL DETAILS HERE IN SECONDS
          ===================================================================== */
-      const INSTITUTE_CONFIG = {
-        instituteName: "[Insert Coaching Name, e.g., Vidya Marg Academy]",
-        directorName: "[Insert Name, e.g., R.K. Sharma Sir]",
-        directorTitle: "Director & Lead Mentor (12+ Years Teaching Experience)",
-        examFocus: "[Insert Exams, e.g., SSC CGL, CHSL, Banking & State Police]",
-        address: "[Insert Full Address, e.g., 2nd Floor, Above SBI Bank, Main Market Road, Delhi]",
-        landmark: "Above SBI Bank, Near Main Market Crossing",
-        whatsappNumber: "919876543210", // 10-digit number with 91 prefix, e.g., 919876543210
-        displayPhone: "+91 98765 43210",
+      const SITE_CONFIG = {
+        shortName: "Sankalp Institute",
+        fullName: "Sankalp Institute of Competitions",
+        areaLabel: "Mukherjee Nagar · Delhi",
+        directorName: "Rajesh Verma Sir",
+        directorCreds: "Founder & Senior Maths Mentor • 14 Years Teaching Experience",
+        address: "B-14, 2nd Floor, Above HDFC Bank, Dr. Mukherjee Nagar, Near Batra Cinema, Delhi 110009",
+        hours: "Monday – Saturday, 7:30 AM to 8:00 PM",
+        whatsappNumber: "919811452390",
+        displayPhone: "+91 98114 52390",
 
-        examDropdown: [
-          "SSC CGL / CHSL",
-          "Banking (IBPS PO / Clerk / SBI)",
-          "State Police / SI / Constable",
-          "Railway (RRB NTPC / Group D)",
-          "Foundation Batch (All One-Day Exams)"
+        examOptions: [
+          "SSC CGL / CHSL (Tier I & II)",
+          "Banking (IBPS PO / SBI Clerk)",
+          "Delhi Police / UP Police SI",
+          "RRB NTPC & Group D",
+          "Combined Foundation Batch"
         ],
 
-        shiftDropdown: [
-          "Morning Shift (8:00 AM – 11:00 AM)",
-          "Afternoon Shift (12:00 PM – 3:00 PM)",
-          "Evening Shift (4:30 PM – 7:30 PM)",
-          "Weekend Batch (Sat & Sun)"
+        shiftOptions: [
+          "Morning (8:00 AM – 11:00 AM)",
+          "Mid-Day (11:30 AM – 2:30 PM)",
+          "Evening (4:30 PM – 7:30 PM)",
+          "Weekend (Sat & Sun)"
         ],
 
-        highlights: [
-          { number: "12+ Years", title: "Teaching Experience", desc: "Dedicated offline faculty team" },
-          { number: "45 Max", title: "Students Per Batch Limit", desc: "Personal attention & discipline" },
-          { number: "Weekly", title: "OMR & CBT Mock Tests", desc: "Real exam-pattern evaluation" },
-          { number: "Printed", title: "Hindi & English Notes", desc: "Updated DPPs & class modules" }
+        faculty: [
+          { name: "Dr. Sunita Joshi", subject: "Polity, History & Current GS (11 Yrs)" },
+          { name: "Vivek Malhotra Sir", subject: "English Comprehension & Grammar (9 Yrs)" },
+          { name: "Harish Rawat Sir", subject: "Reasoning & DI Speed Drills (10 Yrs)" }
         ],
 
         courses: [
           {
-            type: "Regular Classroom",
-            name: "Foundation Batch (Zero-to-Selection)",
+            category: "Foundation",
+            name: "SSC CGL & CHSL Integrated Foundation",
             duration: "12 Months",
-            medium: "Hindi & English (Bilingual)",
-            summary: "Complete coverage of Quantitative Aptitude, Reasoning, English, and General Studies starting from basic NCERT level.",
-            points: [
-              "Daily 3-hour concept & problem-solving classes",
-              "Printed chapter-wise booklets + Daily Practice Sheets (DPPs)",
-              "Dedicated doubt counter after every lecture"
-            ]
+            medium: "Hindi & English",
+            timing: "8:00 AM or 4:30 PM (Mon–Sat)",
+            summary: "Builds Quantitative Aptitude, English, Reasoning, and General Awareness from basic NCERT and Class 8–10 arithmetic up to Tier-II Mains difficulty, supported by Daily Practice Papers."
           },
           {
-            type: "Fast-Track",
-            name: "Target Crash Course (Tier-I & II)",
-            duration: "4 Months",
-            medium: "Hindi & English (Bilingual)",
-            summary: "High-speed revision and previous-year question mastery designed for students appearing in upcoming exam cycles.",
-            points: [
-              "Complete PYQ trend coverage from the last 8 years",
-              "Timed calculation & accuracy improvement workshops",
-              "Weekly full-length ranker mock tests"
-            ]
+            category: "Target",
+            name: "Banking (IBPS PO / SBI / RRB) Target Batch",
+            duration: "6 Months",
+            medium: "Bilingual",
+            timing: "9:30 AM or 5:00 PM (Mon–Sat)",
+            summary: "Intensive puzzle-solving, Data Interpretation, banking awareness, and descriptive writing with weekly CBT lab simulations calibrated to latest IBPS difficulty."
           },
           {
-            type: "Special Batch",
-            name: "Weekend Working Aspirants Batch",
+            category: "Foundation",
+            name: "State Police SI & Delhi Police Classroom Batch",
+            duration: "8 Months",
+            medium: "Hindi Medium & Bilingual",
+            timing: "11:30 AM – 2:30 PM (Mon–Sat)",
+            summary: "Dedicated coverage of Mulvidhi, Indian Constitution, Static GK, Hindi Vyakaran, and Numerical Ability with weekly OMR sheets and previous-year paper drills."
+          },
+          {
+            category: "Target",
+            name: "Weekend Working & College Students Batch",
             duration: "10 Months",
             medium: "English & Hindi",
-            summary: "Structured Saturday and Sunday classroom sessions tailored for college students and working professionals.",
-            points: [
-              "Extended weekend concept & practice marathons",
-              "Weekday home assignment targets with mentor check-ins",
-              "Access to all offline & online CBT tests"
-            ]
+            timing: "Sat & Sun, 9:00 AM – 1:30 PM",
+            summary: "Full syllabus classroom instruction on weekends paired with structured Monday-to-Friday practice assignments reviewed personally by mentors."
           },
           {
-            type: "Evaluation",
-            name: "Offline OMR & CBT Test Series",
-            duration: "6 Months (40 Tests)",
-            medium: "Hindi & English",
-            summary: "Exam-hall simulation tests with detailed question-by-question solution booklets and mentor feedback.",
-            points: [
-              "25 sectional + 15 full-length computer & OMR tests",
-              "Same-day result ranking & time-management audit",
-              "Post-test paper discussion by subject faculty"
-            ]
+            category: "Test Series",
+            name: "Offline OMR & CBT Ranker Test Series",
+            duration: "40 Full + Sectional Tests",
+            medium: "Bilingual",
+            timing: "Wed & Sun (Morning / Evening)",
+            summary: "Exam-hall environment testing with negative-marking analytics, same-day merit ranking across Delhi batches, and faculty-led paper discussion."
           }
         ],
 
-        batchTimetable: [
-          {
-            name: "SSC & Police Foundation Batch",
-            days: "Mon – Sat",
-            morning: "8:00 AM – 11:00 AM",
-            evening: "4:30 PM – 7:30 PM",
-            status: "Open"
-          },
-          {
-            name: "Banking (IBPS / SBI) Special",
-            days: "Mon – Sat",
-            morning: "9:30 AM – 12:30 PM",
-            evening: "5:00 PM – 8:00 PM",
-            status: "Filling Fast"
-          },
-          {
-            name: "Target Crash Course (4 Months)",
-            days: "Mon – Sat",
-            morning: "11:30 AM – 2:30 PM",
-            evening: "4:00 PM – 7:00 PM",
-            status: "Filling Fast"
-          },
-          {
-            name: "Weekend Foundation Batch",
-            days: "Sat & Sun",
-            morning: "9:00 AM – 1:30 PM",
-            evening: "2:30 PM – 6:30 PM",
-            status: "Open"
-          },
-          {
-            name: "Offline OMR & CBT Test Series",
-            days: "Wed & Sun",
-            morning: "10:00 AM – 12:00 PM",
-            evening: "4:00 PM – 6:00 PM",
-            status: "Open"
-          }
+        timetable: [
+          { batch: "SSC CGL / CHSL Foundation", days: "Mon – Sat", morning: "8:00 AM – 11:00 AM", evening: "4:30 PM – 7:30 PM", status: "4 Seats Left" },
+          { batch: "IBPS & SBI Banking Target", days: "Mon – Sat", morning: "9:30 AM – 12:30 PM", evening: "5:00 PM – 8:00 PM", status: "Filling Fast" },
+          { batch: "State Police SI / Constable", days: "Mon – Sat", morning: "11:30 AM – 2:30 PM", evening: "4:00 PM – 7:00 PM", status: "Open" },
+          { batch: "Weekend Combined Batch", days: "Sat & Sun", morning: "9:00 AM – 1:30 PM", evening: "2:30 PM – 6:30 PM", status: "Open" },
+          { batch: "Offline OMR & CBT Mock Lab", days: "Wed & Sun", morning: "10:00 AM – 12:00 PM", evening: "4:00 PM – 6:00 PM", status: "Open" }
         ],
 
-        selections: [
+        results: [
           {
+            exam: "SSC CGL 2025",
+            roll: "Roll 2201148920",
             name: "Ankit Mishra",
-            rollYear: "Roll No. 22014891 • 2025",
-            exam: "SSC CGL (ASQ Selected)",
-            quote: "My maths basics were weak when I joined, but starting from foundational sheets and sitting daily at the doubt counter helped me score 168+ in Tier-II."
+            post: "AIR 114 • ASO (MEA)",
+            photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
+            quote: "Started from zero in Advance Maths. Sitting at the Mukherjee Nagar doubt desk every evening cleared my geometry fear before Tier-II."
           },
           {
-            name: "Pooja Yadav",
-            rollYear: "Roll No. 18420915 • 2025",
-            exam: "IBPS PO Final Selection",
-            quote: "The weekly CBT mock tests removed my exam fear completely. Sir personally reviewed my puzzle-solving speed every Saturday after the test."
+            exam: "IBPS PO XIV",
+            roll: "Roll 1842093104",
+            name: "Priya Deshwal",
+            post: "Selected • Bank of Baroda PO",
+            photo: "https://images.unsplash.com/photo-1689580298851-d4482a124290?auto=format&fit=crop&w=300&q=80",
+            quote: "The 45-seat classroom limit actually works. Harish Sir checked my puzzle timing every Saturday after our CBT mock."
           },
           {
+            exam: "UP Police SI",
+            roll: "Roll 4109381129",
             name: "Rohit Chauhan",
-            rollYear: "Roll No. 41093822 • 2024",
-            exam: "State Police Sub-Inspector",
-            quote: "Small batch size kept everyone disciplined. Printed Hindi medium notes and regular GS revision tests saved me from wasting time on multiple books."
+            post: "Final Merit • Sub-Inspector",
+            photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80",
+            quote: "Printed Hindi booklets for Mulvidhi and Polity saved me from buying ten random guides. Honest teachers and strict attendance."
           },
           {
-            name: "Sneha Verma",
-            rollYear: "Roll No. 31029411 • 2025",
-            exam: "SSC CHSL (LDC)",
-            quote: "The faculty never rushes the syllabus. Even after completing a chapter, they stayed back to check our Daily Practice Sheets one by one."
+            exam: "SSC CHSL 2025",
+            roll: "Roll 3009184421",
+            name: "Sneha Sharma",
+            post: "Selected • Postal Assistant",
+            photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80",
+            quote: "Daily English comprehension passages and vocab sheets from Vivek Sir made Tier-II scoring very predictable for me."
           },
           {
-            name: "Deepak Kumar",
-            rollYear: "Roll No. 15902834 • 2024",
-            exam: "SBI Clerk & RRB NTPC",
-            quote: "My father visited the centre before my admission and felt very assured by the honest guidance. No false promises—only daily classwork and weekly tests."
+            exam: "SBI Clerk 2025",
+            roll: "Roll 1590283712",
+            name: "Deepak Yadav",
+            post: "Selected • Junior Associate",
+            photo: "https://images.unsplash.com/photo-1595152452543-e5fc28ebc2b8?auto=format&fit=crop&w=300&q=80",
+            quote: "My father met Rajesh Sir before admission. There were no tall claims—only daily classwork, DPPs, and regular parent updates."
           },
           {
-            name: "Neha Tiwari",
-            rollYear: "Roll No. 27018450 • 2025",
-            exam: "SSC CGL (Auditor)",
-            quote: "English comprehension and static GK notes provided here were directly aligned with recent exam papers. Very supportive classroom environment."
+            exam: "SSC CGL 2024",
+            roll: "Roll 2401993812",
+            name: "Vikas Kumar",
+            post: "Selected • Excise Inspector",
+            photo: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=300&q=80",
+            quote: "Weekly offline OMR tests in exam-hall silence fixed my silly calculation mistakes. Best environment in GTB Nagar."
           }
         ]
       };
 
       /* =====================================================================
-         HELPER FUNCTIONS
+         UTILITY HELPERS
          ===================================================================== */
-      function buildWaUrl(text) {
-        const digits = String(INSTITUTE_CONFIG.whatsappNumber).replace(/\D/g, "") || "919876543210";
-        return "https://wa.me/" + digits + "?text=" + encodeURIComponent(text);
-      }
-
-      function getInitials(str) {
-        let clean = String(str).trim();
-        const egMatch = clean.match(/e\.g\.,\s*([^\]\)]+)/i);
-        if (egMatch && egMatch[1]) {
-          clean = egMatch[1].trim();
-        } else {
-          clean = clean.replace(/[\[\]]/g, "").trim();
-        }
-        const parts = clean.split(/\s+/).filter(Boolean);
-        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-        return clean.slice(0, 2).toUpperCase() || "VM";
-      }
-
-      function getMapsUrl(address) {
-        let cleanAddr = String(address).trim();
-        const egMatch = cleanAddr.match(/e\.g\.,\s*([^\]\)]+)/i);
-        if (egMatch && egMatch[1]) {
-          cleanAddr = egMatch[1].trim();
-        }
-        return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(cleanAddr);
-      }
-
       const $ = (id) => document.getElementById(id);
 
+      function waLink(message) {
+        const num = String(SITE_CONFIG.whatsappNumber).replace(/\D/g, "");
+        return "https://wa.me/" + num + "?text=" + encodeURIComponent(message);
+      }
+
+      const telHref = "tel:+" + String(SITE_CONFIG.whatsappNumber).replace(/\D/g, "");
+      const mapsHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SITE_CONFIG.address);
+      const generalMsg =
+        "Namaste " + SITE_CONFIG.fullName + ", I want to enquire about offline batches and demo classes in Mukherjee Nagar.";
+
       /* =====================================================================
-         HYDRATE DOM FROM INSTITUTE_CONFIG
+         HYDRATE UI FROM SITE_CONFIG
          ===================================================================== */
-      const telUrl = "tel:+" + String(INSTITUTE_CONFIG.whatsappNumber).replace(/\D/g, "");
-      const generalWaUrl = buildWaUrl(
-        "Namaste, I would like admission details and batch timings for " +
-        INSTITUTE_CONFIG.examFocus + " at " + INSTITUTE_CONFIG.instituteName + "."
-      );
+      $("navWordmark").textContent = SITE_CONFIG.shortName;
+      $("navLocTag").textContent = SITE_CONFIG.areaLabel;
+      $("heroDirectorInline").textContent = SITE_CONFIG.directorName;
+      $("heroCallLink").href = telHref;
+      $("mobileCallBtn").href = telHref;
 
-      document.title = INSTITUTE_CONFIG.instituteName + " | Classroom Coaching & Test Series";
-      $("noticePhoneText").textContent = "Admission Helpline: " + INSTITUTE_CONFIG.displayPhone;
-      $("navMonogram").textContent = getInitials(INSTITUTE_CONFIG.instituteName);
-      $("navInstituteName").textContent = INSTITUTE_CONFIG.instituteName;
-      $("heroExamFocus").textContent = INSTITUTE_CONFIG.examFocus;
-      $("heroCallBtn").href = telUrl;
-      $("heroWaBtn").href = generalWaUrl;
+      $("directorNameText").textContent = SITE_CONFIG.directorName;
+      $("directorCredsText").textContent = SITE_CONFIG.directorCreds;
 
-      // Director Details
-      $("directorInitials").textContent = getInitials(INSTITUTE_CONFIG.directorName);
-      $("directorName").textContent = INSTITUTE_CONFIG.directorName;
-      $("directorRole").textContent = INSTITUTE_CONFIG.directorTitle;
+      $("footerTitle").textContent = SITE_CONFIG.fullName;
+      $("footerAddress").textContent = "Address: " + SITE_CONFIG.address;
+      $("footerHours").textContent = "Visiting Hours: " + SITE_CONFIG.hours;
+      $("footerMapsBtn").href = mapsHref;
+      $("footerWaBtn").href = waLink(generalMsg);
+      $("footerPhoneLink").href = telHref;
+      $("footerPhoneLink").textContent = SITE_CONFIG.displayPhone;
+      $("footerCopy").innerHTML = "&copy; 2026 " + SITE_CONFIG.fullName + ", Delhi.";
+      $("floatingWa").href = waLink(generalMsg);
 
-      // Footer & Contact Details
-      $("footerInstituteName").textContent = INSTITUTE_CONFIG.instituteName;
-      $("footerAddress").textContent = "Address: " + INSTITUTE_CONFIG.address;
-      $("footerLandmark").textContent = "Landmark: " + INSTITUTE_CONFIG.landmark;
-      $("footerMapsLink").href = getMapsUrl(INSTITUTE_CONFIG.address);
-      $("footerWaLink").href = generalWaUrl;
-      $("footerPhoneLink").href = telUrl;
-      $("footerPhoneLink").textContent = INSTITUTE_CONFIG.displayPhone;
-      $("footerCopyright").innerHTML = "&copy; 2026 " + INSTITUTE_CONFIG.instituteName + ". All Rights Reserved.";
-      $("floatingWaBtn").href = generalWaUrl;
-
-      // Populate Demo Form Select Options
-      const examSelect = $("stuExam");
-      INSTITUTE_CONFIG.examDropdown.forEach((opt) => {
-        const el = document.createElement("option");
-        el.value = opt;
-        el.textContent = opt;
-        examSelect.appendChild(el);
+      // Populate Form Dropdowns
+      SITE_CONFIG.examOptions.forEach((opt) => {
+        const o = document.createElement("option");
+        o.value = opt;
+        o.textContent = opt;
+        $("stuExam").appendChild(o);
       });
 
-      const shiftSelect = $("stuShift");
-      INSTITUTE_CONFIG.shiftDropdown.forEach((opt) => {
-        const el = document.createElement("option");
-        el.value = opt;
-        el.textContent = opt;
-        shiftSelect.appendChild(el);
+      SITE_CONFIG.shiftOptions.forEach((opt) => {
+        const o = document.createElement("option");
+        o.value = opt;
+        o.textContent = opt;
+        $("stuShift").appendChild(o);
       });
 
-      // Populate Highlights
-      const highlightsGrid = $("highlightsGrid");
-      INSTITUTE_CONFIG.highlights.forEach((item) => {
-        const box = document.createElement("article");
-        box.className = "stat-box";
-        box.innerHTML =
-          '<div class="stat-num"></div>' +
-          '<div class="stat-title"></div>' +
-          '<div class="stat-desc"></div>';
-        box.querySelector(".stat-num").textContent = item.number;
-        box.querySelector(".stat-title").textContent = item.title;
-        box.querySelector(".stat-desc").textContent = item.desc;
-        highlightsGrid.appendChild(box);
+      // Populate Faculty Strip
+      const facultyStrip = $("facultyStrip");
+      SITE_CONFIG.faculty.forEach((f) => {
+        const div = document.createElement("div");
+        div.className = "faculty-item";
+        div.innerHTML = "<strong></strong><span></span>";
+        div.querySelector("strong").textContent = f.name;
+        div.querySelector("span").textContent = f.subject;
+        facultyStrip.appendChild(div);
       });
 
-      // Populate Courses
-      const coursesGrid = $("coursesGrid");
-      INSTITUTE_CONFIG.courses.forEach((c) => {
-        const card = document.createElement("article");
-        card.className = "course-card";
-        const courseWaMsg =
-          "Namaste, please share the fee structure and upcoming batch dates for \"" +
-          c.name + "\" (" + c.duration + ", " + c.medium + ") at " + INSTITUTE_CONFIG.instituteName + ".";
+      // Render Courses Ledger with Category Filter
+      const courseLedger = $("courseLedger");
+      function renderCourses(cat) {
+        courseLedger.innerHTML = "";
+        const list = cat === "All"
+          ? SITE_CONFIG.courses
+          : SITE_CONFIG.courses.filter((c) => c.category === cat);
 
-        const pointsHtml = c.points
-          .map((pt) => '<li><span class="bullet-tick">&#10003;</span><span>' + pt + "</span></li>")
-          .join("");
+        list.forEach((c) => {
+          const row = document.createElement("article");
+          row.className = "course-row";
+          const feeMsg =
+            "Namaste " + SITE_CONFIG.fullName + ", please share the fee structure and seat availability for \"" +
+            c.name + "\" (" + c.timing + ").";
 
-        card.innerHTML =
-          "<div>" +
-            '<div class="course-top-row">' +
-              '<span class="course-type">' + c.type + "</span>" +
-              '<span class="course-meta">' + c.duration + " &bull; " + c.medium + "</span>" +
+          row.innerHTML =
+            "<div>" +
+              '<div class="course-cat-line">' +
+                "<span>" + c.category + "</span> &bull; <span>" + c.duration + "</span> &bull; <span>" + c.medium + "</span>" +
+              "</div>" +
+              '<h3 class="course-title">' + c.name + "</h3>" +
+              '<p class="course-prose">' + c.summary + "</p>" +
             "</div>" +
-            '<h3 class="course-name">' + c.name + "</h3>" +
-            '<p class="course-summary">' + c.summary + "</p>" +
-            '<ul class="course-list">' + pointsHtml + "</ul>" +
-          "</div>" +
-          '<a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="' + buildWaUrl(courseWaMsg) + '">' +
-            "Get Fee Structure on WhatsApp" +
-          "</a>";
-        coursesGrid.appendChild(card);
+            '<div class="course-logistics">' +
+              "<div><strong>Batch Timing:</strong><br>" + c.timing + "</div>" +
+              "<div><strong>Material:</strong> Printed Booklets + DPPs</div>" +
+            "</div>" +
+            '<div class="course-cta-col">' +
+              '<a class="btn btn-accent" target="_blank" rel="noopener noreferrer" href="' + waLink(feeMsg) + '">Get Fee on WhatsApp</a>' +
+              '<a class="btn btn-outline" href="' + telHref + '">Call</a>' +
+            "</div>";
+
+          courseLedger.appendChild(row);
+        });
+      }
+      renderCourses("All");
+
+      document.querySelectorAll("#courseFilters .filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#courseFilters .filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderCourses(btn.getAttribute("data-cat"));
+        });
       });
 
-      // Populate Batch Timetable
-      const batchTableBody = $("batchTableBody");
-      INSTITUTE_CONFIG.batchTimetable.forEach((row) => {
+      // Populate Timetable
+      const timetableBody = $("timetableBody");
+      SITE_CONFIG.timetable.forEach((t) => {
         const tr = document.createElement("tr");
-        const isFast = row.status.toLowerCase().indexOf("fast") !== -1;
+        const isUrgent = t.status.toLowerCase().indexOf("open") === -1;
         tr.innerHTML =
-          "<td><strong>" + row.name + "</strong></td>" +
-          "<td>" + row.days + "</td>" +
-          "<td>" + row.morning + "</td>" +
-          "<td>" + row.evening + "</td>" +
-          '<td><span class="status-tag ' + (isFast ? "status-fast" : "status-open") + '">' + row.status + "</span></td>";
-        batchTableBody.appendChild(tr);
+          "<td><strong>" + t.batch + "</strong></td>" +
+          "<td>" + t.days + "</td>" +
+          "<td>" + t.morning + "</td>" +
+          "<td>" + t.evening + "</td>" +
+          '<td><span class="seat-pill ' + (isUrgent ? "seat-fast" : "seat-open") + '">' + t.status + "</span></td>";
+        timetableBody.appendChild(tr);
       });
 
-      // Populate Recent Selections
+      // Populate Student Result Slips
       const resultsGrid = $("resultsGrid");
-      INSTITUTE_CONFIG.selections.forEach((s) => {
+      SITE_CONFIG.results.forEach((r) => {
         const card = document.createElement("article");
-        card.className = "result-card";
+        card.className = "result-slip";
         card.innerHTML =
-          "<div>" +
-            '<span class="result-exam-badge">' + s.exam + "</span>" +
-            '<p class="result-quote">&ldquo;' + s.quote + "&rdquo;</p>" +
+          '<div class="slip-header">' +
+            '<span class="slip-exam">' + r.exam + "</span>" +
+            '<span class="slip-roll">' + r.roll + "</span>" +
           "</div>" +
-          '<div class="result-footer">' +
-            '<div><div class="result-student">' + s.name + '</div><div class="result-roll">' + s.rollYear + "</div></div>" +
-          "</div>";
+          '<div class="slip-student-row">' +
+            '<img class="slip-photo" src="' + r.photo + '" alt="' + r.name + '" loading="lazy" />' +
+            "<div>" +
+              '<div class="slip-name">' + r.name + "</div>" +
+              '<div class="slip-post">' + r.post + "</div>" +
+            "</div>" +
+          "</div>" +
+          '<p class="slip-quote">&ldquo;' + r.quote + "&rdquo;</p>";
         resultsGrid.appendChild(card);
       });
 
       /* =====================================================================
-         2-DAY FREE DEMO FORM -> WHATSAPP SUBMISSION
+         DEMO BOOKING FORM -> WHATSAPP HANDOFF
          ===================================================================== */
-      $("demoForm").addEventListener("submit", function (e) {
+      $("demoBookingForm").addEventListener("submit", function (e) {
         e.preventDefault();
         const name = $("stuName").value.trim();
-        const mobile = $("stuMobile").value.trim();
+        const phone = $("stuPhone").value.trim();
         const exam = $("stuExam").value;
         const shift = $("stuShift").value;
 
         const msg =
-          "Namaste " + INSTITUTE_CONFIG.instituteName + ", I would like to register for the 2-Day Free Demo Class.\n" +
-          "Student Name: " + name + "\n" +
-          "Mobile Number: " + mobile + "\n" +
+          "Namaste " + SITE_CONFIG.fullName + ", I want to book a 2-Day Free Demo Class.\n" +
+          "Name: " + name + "\n" +
+          "Mobile: " + phone + "\n" +
           "Target Exam: " + exam + "\n" +
           "Preferred Shift: " + shift;
 
-        window.open(buildWaUrl(msg), "_blank", "noopener,noreferrer");
+        window.open(waLink(msg), "_blank", "noopener,noreferrer");
       });
 
       /* =====================================================================
-         MOBILE MENU TOGGLE
+         STICKY HEADER BORDER ON SCROLL & MOBILE MENU
          ===================================================================== */
-      const menuBtn = $("menuBtn");
-      const mobileNav = $("mobileNav");
-      menuBtn.addEventListener("click", () => {
-        const open = mobileNav.classList.toggle("open");
-        menuBtn.setAttribute("aria-expanded", String(open));
+      const siteHeader = $("siteHeader");
+      window.addEventListener("scroll", () => {
+        siteHeader.classList.toggle("scrolled", window.scrollY > 12);
+      }, { passive: true });
+
+      const menuToggle = $("menuToggle");
+      const mobileMenu = $("mobileMenu");
+      menuToggle.addEventListener("click", () => {
+        const open = mobileMenu.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(open));
       });
-      mobileNav.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", () => {
-          mobileNav.classList.remove("open");
-          menuBtn.setAttribute("aria-expanded", "false");
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
         });
       });
     })();
